@@ -88,7 +88,7 @@ let AD=null;const AG={};
 const draw=(g,from)=>{if(!AD)return;const s=G[g],w=AG[g];w.sec.hidden=s.items.length===0;
 if(!from)w.w.replaceChildren();w.w.append(...s.items.slice(from||0).map((p,i)=>tile(p,g,i+(from||0))))};
 const load=(g,more)=>{const s=G[g];if(s.busy)return s.busy;if(more&&!s.next)return Promise.resolve();
-s.busy=(async()=>{try{const x=await fetch(P+'/album.json?g='+g+(more?'&after='+encodeURIComponent(s.next):''));if(!x.ok)return;const j=await x.json();
+s.busy=(async()=>{try{const x=await fetch(P+'/album-'+g+'.json'+(more?'?after='+encodeURIComponent(s.next):''));if(!x.ok)return;const j=await x.json();
 if(more){const n=s.items.length;s.items=s.items.concat(j.items);s.next=j.next;draw(g,n);setTimeout(near,50);return}
 const same=s.ok&&j.items.length<=s.items.length&&j.items.every((p,i)=>s.items[i].id===p.id&&s.items[i].c===p.c);
 if(same)return;s.items=j.items;s.next=j.next;s.ok=true;page(g);draw(g,0)}catch(e){}finally{s.busy=null}})();return s.busy};
