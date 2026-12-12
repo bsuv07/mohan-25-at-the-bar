@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/_ev/album.json",
+      "has": [{ "type": "query", "key": "g", "value": "evening" }],
+      "destination": "/_ev/album-evening.json"
+    }
+  ]
+}
